@@ -3,10 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width">
-  <title>나의 첫 사이트</title>
+  <title>나의 사이트</title>
 </head>
 <body>
-  <h1>안녕하세요!</h1>
-  <p>제가 직접 만든 첫 사이트입니다.</p>
+  <div id="login">
+    <h1>로그인</h1>
+    <input type="password" id="pw" placeholder="비밀번호">
+    <button onclick="check()">들어가기</button>
+    <p id="msg"></p>
+  </div>
+
+  <div id="content" style="display:none">
+    <h1>환영합니다!</h1>
+    <p>비밀번호를 아는 사람만 보는 공간입니다.</p>
+  </div>
+
+  <script>
+    function check() {
+      if (document.getElementById("pw").value === "1234") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("content").style.display = "block";
+      } else {
+        document.getElementById("msg").textContent = "비밀번호가 틀렸어요.";
+      }
+    }
+  </script>
 </body>
 </html>
